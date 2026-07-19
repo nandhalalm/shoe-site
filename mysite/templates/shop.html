@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KICKS | Shop</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+body{
+    background:#050505;
+    color:white;
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+.glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.product-card{
+    transition:.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(59,130,246,.3);
+}
+
+.product-image{
+    transition:.7s;
+}
+
+.product-card:hover .product-image{
+    transform:scale(1.08);
+}
+
+.fade-up{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s;
+}
+
+.fade-up.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#2563eb;
+    padding:15px 25px;
+    border-radius:12px;
+    transform:translateX(200%);
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-black/70 border-b border-white/10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex items-center justify-between h-20">
+
+<a href="index.html" class="flex items-center space-x-3">
+<div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center font-black text-xl">
+K
+</div>
+
+<div>
+<h1 class="text-2xl font-black">KICKS</h1>
+<p class="text-xs text-gray-400">Premium Footwear</p>
+</div>
+</a>
+
+<div class="hidden md:flex items-center space-x-8">
+<a href="{% url 'home' %}" class="hover:text-blue-400">Home</a>
+<a href="shop.html" class="text-blue-400">Shop</a>
+<a href="men.html" class="hover:text-blue-400">Men</a>
+<a href="women.html" class="hover:text-blue-400">Women</a>
+<a href="new-arrivals.html" class="hover:text-blue-400">New Arrivals</a>
+</div>
+
+<div class="flex items-center space-x-6">
+
+<div class="relative">
+<i class="fa-solid fa-cart-shopping text-2xl"></i>
+
+<span id="cart-count"
+class="absolute -top-2 -right-3 bg-blue-500 text-xs w-5 h-5 rounded-full flex items-center justify-center">
+0
+</span>
+</div>
+
+<a href="profile.html">
+<i class="fa-solid fa-user text-xl"></i>
+</a>
+
+</div>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="py-16 text-center">
+
+<h1 class="text-5xl md:text-6xl font-black">
+SHOP COLLECTION
+</h1>
+
+<p class="text-gray-400 mt-4">
+Explore the latest premium sneakers.
+</p>
+
+</section>
+
+<!-- SEARCH -->
+<div class="max-w-7xl mx-auto px-6 mb-10">
+
+<div class="glass rounded-2xl p-4 flex items-center">
+
+<i class="fa-solid fa-search mr-4"></i>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search shoes..."
+class="bg-transparent outline-none w-full">
+
+</div>
+
+</div>
+
+<!-- PRODUCTS -->
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<div id="productGrid"
+class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+<!-- Product 1 -->
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+class="product-image h-64 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="product-name text-xl font-bold">
+Nike Air Max
+</h3>
+
+<p class="text-gray-400 mt-2">
+Running Collection
+</p>
+
+<div class="flex justify-between items-center mt-5">
+
+<span class="text-blue-400 text-xl font-bold">
+$149
+</span>
+
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">
+Add Cart
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- Product 2 -->
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+
+<img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=80"
+class="product-image h-64 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="product-name text-xl font-bold">
+Adidas Urban Runner
+</h3>
+
+<p class="text-gray-400 mt-2">
+Lifestyle Sneaker
+</p>
+
+<div class="flex justify-between items-center mt-5">
+
+<span class="text-blue-400 text-xl font-bold">
+$129
+</span>
+
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">
+Add Cart
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- Product 3 -->
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+
+<img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80"
+class="product-image h-64 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="product-name text-xl font-bold">
+Puma Street Elite
+</h3>
+
+<p class="text-gray-400 mt-2">
+Premium Streetwear
+</p>
+
+<div class="flex justify-between items-center mt-5">
+
+<span class="text-blue-400 text-xl font-bold">
+$179
+</span>
+
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">
+Add Cart
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- Product 4 -->
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+
+<img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80"
+class="product-image h-64 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="product-name text-xl font-bold">
+Jordan Legacy
+</h3>
+
+<p class="text-gray-400 mt-2">
+Basketball Edition
+</p>
+
+<div class="flex justify-between items-center mt-5">
+
+<span class="text-blue-400 text-xl font-bold">
+$199
+</span>
+
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">
+Add Cart
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- Duplicate more products -->
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+<img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80" class="product-image h-64 w-full object-cover">
+<div class="p-5">
+<h3 class="product-name text-xl font-bold">Reebok Sprint</h3>
+<p class="text-gray-400 mt-2">Running Shoes</p>
+<div class="flex justify-between items-center mt-5">
+<span class="text-blue-400 text-xl font-bold">$119</span>
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">Add Cart</button>
+</div>
+</div>
+</div>
+
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+<img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80" class="product-image h-64 w-full object-cover">
+<div class="p-5">
+<h3 class="product-name text-xl font-bold">New Balance Pro</h3>
+<p class="text-gray-400 mt-2">Performance</p>
+<div class="flex justify-between items-center mt-5">
+<span class="text-blue-400 text-xl font-bold">$159</span>
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">Add Cart</button>
+</div>
+</div>
+</div>
+
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+<img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=900&q=80" class="product-image h-64 w-full object-cover">
+<div class="p-5">
+<h3 class="product-name text-xl font-bold">Converse Classic</h3>
+<p class="text-gray-400 mt-2">Casual Wear</p>
+<div class="flex justify-between items-center mt-5">
+<span class="text-blue-400 text-xl font-bold">$99</span>
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">Add Cart</button>
+</div>
+</div>
+</div>
+
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+<img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?auto=format&fit=crop&w=900&q=80" class="product-image h-64 w-full object-cover">
+<div class="p-5">
+<h3 class="product-name text-xl font-bold">Under Armour X</h3>
+<p class="text-gray-400 mt-2">Training Shoes</p>
+<div class="flex justify-between items-center mt-5">
+<span class="text-blue-400 text-xl font-bold">$139</span>
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">Add Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+✓ Added To Cart
+</div>
+
+<script>
+
+// Scroll Animation
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+document.querySelectorAll('.fade-up').forEach(card=>{
+observer.observe(card);
+});
+
+// Cart Counter
+let count=0;
+
+document.querySelectorAll('.add-cart').forEach(btn=>{
+btn.addEventListener('click',()=>{
+
+count++;
+
+document.getElementById('cart-count').innerText=count;
+
+const toast=document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},2000);
+
+});
+});
+
+// Search
+document.getElementById("searchInput").addEventListener("keyup",function(){
+
+let filter=this.value.toLowerCase();
+
+document.querySelectorAll(".product-card").forEach(card=>{
+
+let text=card.querySelector(".product-name")
+.innerText.toLowerCase();
+
+card.style.display=text.includes(filter)
+? "block"
+: "none";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
+```

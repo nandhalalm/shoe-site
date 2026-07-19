@@ -1,0 +1,321 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KICKS | Men's Collection</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#050505;
+    color:white;
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+.glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.hero-bg{
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+}
+
+.product-card{
+    transition:.4s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px rgba(59,130,246,.4);
+}
+
+.product-image{
+    transition:.7s;
+}
+
+.product-card:hover .product-image{
+    transform:scale(1.08);
+}
+
+.fade-up{
+    opacity:0;
+    transform:translateY(40px);
+    transition:.8s;
+}
+
+.fade-up.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#2563eb;
+    padding:15px 25px;
+    border-radius:12px;
+    transform:translateX(200%);
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-black/70 border-b border-white/10">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="flex justify-between items-center h-20">
+
+<a href="{% url 'home' %}" class="flex items-center space-x-3">
+
+<div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center font-black text-xl">
+K
+</div>
+
+<div>
+<h1 class="text-2xl font-black">KICKS</h1>
+<p class="text-xs text-gray-400">Premium Footwear</p>
+</div>
+
+</a>
+
+<div class="hidden md:flex items-center space-x-8">
+
+<a href="{% url 'home' %}" class="hover:text-blue-400">Home</a>
+<a href="{% url 'shop' %}" class="hover:text-blue-400">Shop</a>
+<a href="{% url 'men' %}" class="text-blue-400">Men</a>
+<a href="{% url 'women' %}" class="hover:text-blue-400">Women</a>
+<a href="{% url 'cart' %}" class="hover:text-blue-400">Cart</a>
+
+</div>
+
+<div class="flex items-center space-x-6">
+
+<a href="{% url 'cart' %}" class="relative">
+
+<i class="fa-solid fa-cart-shopping text-2xl"></i>
+
+<span id="cart-count"
+class="absolute -top-2 -right-3 bg-blue-500 text-xs w-5 h-5 rounded-full flex items-center justify-center">
+0
+</span>
+
+</a>
+
+<a href="{% url 'profile' %}">
+<i class="fa-solid fa-user text-xl"></i>
+</a>
+
+</div>
+
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero-bg h-[60vh] flex flex-col justify-center items-center text-center">
+
+<span class="glass px-4 py-2 rounded-full text-xs uppercase tracking-widest text-blue-400 mb-4">
+Men's Collection
+</span>
+
+<h1 class="text-6xl md:text-7xl font-black">
+POWER YOUR STYLE
+</h1>
+
+<p class="text-gray-300 mt-4 max-w-xl">
+Elite performance sneakers engineered for speed, comfort and confidence.
+</p>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="max-w-7xl mx-auto px-6 py-10">
+
+<div class="glass rounded-2xl p-4 flex items-center">
+
+<i class="fa-solid fa-search mr-4"></i>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search men's shoes..."
+class="bg-transparent outline-none w-full">
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+<div id="productGrid"
+class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+<!-- Repeat Cards -->
+
+<script>
+const shoes=[
+["Nike Air Max","149"],
+["Jordan Legacy","199"],
+["Adidas Ultra Boost","179"],
+["Puma Velocity","129"],
+["Reebok Sprint","119"],
+["Under Armour X","139"],
+["New Balance Pro","159"],
+["Nike Revolution","149"],
+["Jordan Elite","209"],
+["Adidas Street","139"],
+["Puma Nitro","169"],
+["Asics Runner","129"]
+];
+
+document.write(
+shoes.map(shoe=>`
+
+<div class="product-card glass rounded-3xl overflow-hidden fade-up">
+
+<img src="https://picsum.photos/500/500?random=${Math.random()}"
+class="product-image h-64 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="product-name text-xl font-bold">
+${shoe[0]}
+</h3>
+
+<p class="text-gray-400 mt-2">
+Premium Men's Sneaker
+</p>
+
+<div class="flex justify-between items-center mt-5">
+
+<span class="text-blue-400 text-xl font-bold">
+$${shoe[1]}
+</span>
+
+<button class="add-cart bg-white text-black px-4 py-2 rounded-xl font-semibold">
+Add Cart
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`).join('')
+);
+</script>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="border-t border-white/10 py-10 text-center">
+
+<h3 class="text-2xl font-bold">
+KICKS
+</h3>
+
+<p class="text-gray-400 mt-2">
+Premium Men's Footwear Collection
+</p>
+
+</footer>
+
+<!-- TOAST -->
+
+<div id="toast" class="toast">
+✓ Added To Cart
+</div>
+
+<script>
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+setTimeout(()=>{
+document.querySelectorAll('.fade-up').forEach(card=>{
+observer.observe(card);
+});
+},200);
+
+let count=0;
+
+document.addEventListener('click',function(e){
+
+if(e.target.classList.contains('add-cart')){
+
+count++;
+
+document.getElementById('cart-count').innerText=count;
+
+const toast=document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},2000);
+
+}
+
+});
+
+document.getElementById('searchInput').addEventListener('keyup',function(){
+
+let filter=this.value.toLowerCase();
+
+document.querySelectorAll('.product-card').forEach(card=>{
+
+let text=card.querySelector('.product-name')
+.innerText.toLowerCase();
+
+card.style.display=
+text.includes(filter)
+? 'block'
+: 'none';
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KICKS | Shopping Cart</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+    font-family:Inter,sans-serif;
+}
+
+.glass{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.floating-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    animation:float 10s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-40px);}
+}
+
+.fade-up{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.cart-item{
+    transition:.3s;
+}
+
+.cart-item:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(59,130,246,.25);
+}
+
+.checkout-btn{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.checkout-btn:hover{
+    transform:scale(1.03);
+}
+
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#dc2626;
+    padding:15px 25px;
+    border-radius:12px;
+    transform:translateX(200%);
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateX(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-950 to-black"></div>
+</div>
+
+<div class="floating-blob bg-blue-500 w-72 h-72 top-10 left-10 opacity-20"></div>
+<div class="floating-blob bg-purple-500 w-80 h-80 bottom-10 right-10 opacity-20"></div>
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 glass">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="flex justify-between items-center h-20">
+
+            <a href="index.html" class="flex items-center space-x-3">
+
+                <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center font-black text-xl">
+                    K
+                </div>
+
+                <div>
+                    <h1 class="text-2xl font-black tracking-wider">
+                        KICKS
+                    </h1>
+                    <p class="text-xs text-gray-400">
+                        Premium Footwear
+                    </p>
+                </div>
+
+            </a>
+
+            <div class="flex items-center space-x-6">
+
+                <i class="fa-solid fa-heart text-xl"></i>
+
+                <div class="relative">
+                    <i class="fa-solid fa-cart-shopping text-2xl text-blue-400"></i>
+
+                    <span class="absolute -top-2 -right-3 bg-blue-500 text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                        3
+                    </span>
+                </div>
+
+                <div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- PAGE HEADER -->
+
+<section class="max-w-7xl mx-auto px-6 py-12 fade-up">
+
+    <h1 class="text-5xl font-black mb-3">
+        Shopping Cart
+    </h1>
+
+    <p class="text-gray-400">
+        Review your selected sneakers before checkout.
+    </p>
+
+</section>
+
+<!-- MAIN -->
+
+<section class="max-w-7xl mx-auto px-6 pb-20">
+
+    <div class="grid lg:grid-cols-3 gap-8">
+
+        <!-- CART ITEMS -->
+
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- ITEM 1 -->
+            <div class="cart-item glass rounded-3xl p-6 flex flex-col md:flex-row gap-6">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+                class="w-full md:w-40 h-40 object-cover rounded-2xl">
+
+                <div class="flex-1">
+
+                    <div class="flex justify-between">
+
+                        <div>
+                            <h2 class="text-2xl font-bold">
+                                Nike Air Max Future
+                            </h2>
+
+                            <p class="text-gray-400 mt-1">
+                                Size: 9 UK
+                            </p>
+                        </div>
+
+                        <span class="text-2xl font-bold text-blue-400">
+                            $149
+                        </span>
+
+                    </div>
+
+                    <div class="mt-5 flex justify-between items-center">
+
+                        <div class="flex items-center gap-3">
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                -
+                            </button>
+
+                            <span class="quantity">
+                                1
+                            </span>
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button class="remove-btn text-red-400">
+                            <i class="fa-solid fa-trash"></i>
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="cart-item glass rounded-3xl p-6 flex flex-col md:flex-row gap-6">
+
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=700&q=80"
+                class="w-full md:w-40 h-40 object-cover rounded-2xl">
+
+                <div class="flex-1">
+
+                    <div class="flex justify-between">
+
+                        <div>
+                            <h2 class="text-2xl font-bold">
+                                Adidas Urban Runner
+                            </h2>
+
+                            <p class="text-gray-400 mt-1">
+                                Size: 8 UK
+                            </p>
+                        </div>
+
+                        <span class="text-2xl font-bold text-blue-400">
+                            $129
+                        </span>
+
+                    </div>
+
+                    <div class="mt-5 flex justify-between items-center">
+
+                        <div class="flex items-center gap-3">
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                -
+                            </button>
+
+                            <span class="quantity">
+                                2
+                            </span>
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button class="remove-btn text-red-400">
+                            <i class="fa-solid fa-trash"></i>
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ITEM 3 -->
+            <div class="cart-item glass rounded-3xl p-6 flex flex-col md:flex-row gap-6">
+
+                <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=700&q=80"
+                class="w-full md:w-40 h-40 object-cover rounded-2xl">
+
+                <div class="flex-1">
+
+                    <div class="flex justify-between">
+
+                        <div>
+                            <h2 class="text-2xl font-bold">
+                                Puma Street Elite
+                            </h2>
+
+                            <p class="text-gray-400 mt-1">
+                                Size: 10 UK
+                            </p>
+                        </div>
+
+                        <span class="text-2xl font-bold text-blue-400">
+                            $179
+                        </span>
+
+                    </div>
+
+                    <div class="mt-5 flex justify-between items-center">
+
+                        <div class="flex items-center gap-3">
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                -
+                            </button>
+
+                            <span class="quantity">
+                                1
+                            </span>
+
+                            <button class="qty-btn bg-gray-800 px-3 py-1 rounded-lg">
+                                +
+                            </button>
+
+                        </div>
+
+                        <button class="remove-btn text-red-400">
+                            <i class="fa-solid fa-trash"></i>
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+
+        <div class="glass rounded-3xl p-8 h-fit sticky top-28">
+
+            <h2 class="text-3xl font-bold mb-8">
+                Order Summary
+            </h2>
+
+            <div class="space-y-4">
+
+                <div class="flex justify-between">
+                    <span>Subtotal</span>
+                    <span>$457</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Shipping</span>
+                    <span>$20</span>
+                </div>
+
+                <div class="flex justify-between">
+                    <span>Tax</span>
+                    <span>$15</span>
+                </div>
+
+                <hr class="border-gray-700">
+
+                <div class="flex justify-between text-2xl font-bold">
+                    <span>Total</span>
+                    <span class="text-blue-400">$492</span>
+                </div>
+
+            </div>
+
+            <button class="checkout-btn mt-8 w-full py-4 rounded-2xl font-bold text-lg transition">
+                Proceed To Checkout
+            </button>
+
+            <button class="mt-4 w-full py-4 rounded-2xl border border-gray-700 hover:bg-gray-900 transition">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TOAST -->
+<div id="toast" class="toast">
+    Item Removed
+</div>
+
+<script>
+
+// Remove Animation
+document.querySelectorAll(".remove-btn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const card=btn.closest(".cart-item");
+
+card.style.transform="translateX(100px)";
+card.style.opacity="0";
+
+setTimeout(()=>{
+card.remove();
+},400);
+
+const toast=document.getElementById("toast");
+
+toast.classList.add("show");
+
+setTimeout(()=>{
+toast.classList.remove("show");
+},2000);
+
+});
+
+});
+
+// Quantity Buttons
+document.querySelectorAll(".cart-item").forEach(item=>{
+
+let qty=item.querySelector(".quantity");
+let buttons=item.querySelectorAll(".qty-btn");
+
+buttons[0].onclick=()=>{
+let val=parseInt(qty.innerText);
+if(val>1) qty.innerText=val-1;
+}
+
+buttons[1].onclick=()=>{
+let val=parseInt(qty.innerText);
+qty.innerText=val+1;
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```

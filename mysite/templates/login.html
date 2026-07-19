@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="max-w-md mx-auto mt-16 p-8 glass rounded-2xl relative shadow-2xl overflow-hidden transform opacity-0 translate-y-4 transition-all duration-700 ease-out" id="login-card">
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+    
+    <div class="text-center mb-8">
+        <h2 class="text-3xl font-extrabold tracking-tight">PORTAL SYSTEM</h2>
+        <p class="text-gray-400 text-xs mt-1">Unified Entryway for Shoppers and Platform Operators</p>
+    </div>
+
+    <form method="POST" class="space-y-6">
+        {% csrf_token %}
+        <div>
+            <label class="block text-xs uppercase font-bold tracking-wider text-gray-400 mb-2">Username</label>
+            <input type="text" name="username" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all duration-300">
+        </div>
+        <div>
+            <label class="block text-xs uppercase font-bold tracking-wider text-gray-400 mb-2">Password</label>
+            <input type="password" name="password" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all duration-300">
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl font-bold hover:opacity-90 transform active:scale-95 transition-all duration-150 tracking-wider">
+            AUTHORIZE ACCESS
+        </button>
+    </form>
+</div>
+
+<script>
+    // Trigger entrance animation on frame load
+    window.addEventListener('DOMContentLoaded', () => {
+        const card = document.getElementById('login-card');
+        card.classList.remove('opacity-0', 'translate-y-4');
+    });
+</script>
+{% endblock %}
